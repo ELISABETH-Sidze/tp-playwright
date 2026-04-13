@@ -1,0 +1,34 @@
+name: Tests UI Automatisés
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Cloner le repo
+        uses: actions/checkout@v4
+
+      - name: 🟢 Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 📦 Installer dépendances
+        run: npm ci
+
+      - name: 🌍 Installer navigateurs Playwright
+        run: npx playwright install --with-deps
+
+      - name: 🧪 Lancer les tests
+        run: npx playwright test
+
+      - name: 📊 Upload rapport
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
